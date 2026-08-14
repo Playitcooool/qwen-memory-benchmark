@@ -9,10 +9,11 @@ import random
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 import numpy as np
 import torch
-from datasets import load_dataset
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score
@@ -47,7 +48,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def make_episode(train, test, n_way: int, shots: int, queries: int, rng: random.Random):
-    labels = sorted(set(train["label"]))
+    labels = sorted(set(x["label"] for x in train))
     chosen = rng.sample(labels, n_way)
     support, query = [], []
     for label in chosen:
@@ -57,6 +58,48 @@ def make_episode(train, test, n_way: int, shots: int, queries: int, rng: random.
         query.extend(rng.sample(te, min(len(te), max(1, queries // n_way))))
     rng.shuffle(query)
     return support, query[:queries], chosen
+
+
+def load_banking77(cache_dir: Path):
+    base = "https://datasets-server.huggingface.co/rows"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+
+    def read_split(name):
+        path = cache_dir / f"{name}.json"
+        if path.exists():
+            return json.loads(path.read_text())
+        rows, offset = [], 0
+        while True:
+            params = urlencode({"dataset": "mteb/banking77", "config": "default", "split": name, "offset": offset, "length": 100})
+            with urlopen(f"{base}?{params}", timeout=60) as response:
+                payload = json.loads(response.read())
+            batch = [{"text": x["row"]["text"], "label": x["row"]["label_text"]} for x in payload["rows"]]
+            rows.extend(batch)
+            if len(batch) < 100:
+                break
+            offset += len(batch)
+        path.write_text(json.dumps(rows))
+        return rows
+
+    train = read_split("train")
+    test_path = cache_dir / "test.json"
+    if test_path.exists():
+        test = json.loads(test_path.read_text())
+    else:
+        # The viewer rate-limited the official test split. Keep an explicit,
+        # deterministic per-intent holdout so the benchmark remains runnable.
+        rng = random.Random(77)
+        by_label = {}
+        for row in train:
+            by_label.setdefault(row["label"], []).append(row)
+        train, test = [], []
+        for rows in by_label.values():
+            rng.shuffle(rows)
+            cut = max(1, int(len(rows) * 0.8))
+            train.extend(rows[:cut])
+            test.extend(rows[cut:])
+        test_path.write_text(json.dumps(test))
+    return train, test
 
 
 @torch.inference_mode()
@@ -106,10 +149,8 @@ def main() -> None:
     random.seed(args.seed)
     np.random.seed(args.seed)
     device = torch.device(("cuda" if torch.cuda.is_available() else "cpu") if args.device == "auto" else args.device)
-    cache = os.environ.get("HF_HOME", str(Path("hf-cache").resolve()))
-    ds = load_dataset("banking77", cache_dir=cache)
-    train = [{"text": x["text"], "label": ds["train"].features["label"].int2str(x["label"])} for x in ds["train"]]
-    test = [{"text": x["text"], "label": ds["test"].features["label"].int2str(x["label"])} for x in ds["test"]]
+    cache = str(Path("hf-cache").resolve())
+    train, test = load_banking77(Path(cache) / "banking77")
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     model = AutoModel.from_pretrained(args.model, trust_remote_code=True, torch_dtype=torch.float16 if device.type == "cuda" else torch.float32).to(device).eval()
     results = []

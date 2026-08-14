@@ -12,5 +12,6 @@ wheels/
 # Model and dataset caches
 .cache/
 hf-cache/
-results/
+results/*
+!results/benchmark.json
 *.jsonl

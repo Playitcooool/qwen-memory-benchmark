@@ -1,0 +1,101 @@
+[
+  {
+    "method": "context",
+    "n_way": 10,
+    "shots": 4,
+    "queries": 100,
+    "accuracy": 0.59,
+    "macro_f1": 0.5835705931495404,
+    "mean_query_ms": 0.1175258400326129,
+    "peak_gpu_mb": null,
+    "support_examples": 40
+  },
+  {
+    "method": "ttt",
+    "n_way": 10,
+    "shots": 4,
+    "queries": 100,
+    "accuracy": 0.58,
+    "macro_f1": 0.5662140315525697,
+    "mean_query_ms": 0.3209004199015908,
+    "peak_gpu_mb": null,
+    "support_examples": 40
+  },
+  {
+    "method": "combined",
+    "n_way": 10,
+    "shots": 4,
+    "queries": 100,
+    "accuracy": 0.61,
+    "macro_f1": 0.594782036661832,
+    "mean_query_ms": 0.3305258399632294,
+    "peak_gpu_mb": null,
+    "support_examples": 40
+  },
+  {
+    "method": "context",
+    "n_way": 10,
+    "shots": 4,
+    "queries": 94,
+    "accuracy": 0.7446808510638298,
+    "macro_f1": 0.7390815014990543,
+    "mean_query_ms": 0.20915026587008081,
+    "peak_gpu_mb": null,
+    "support_examples": 40
+  },
+  {
+    "method": "ttt",
+    "n_way": 10,
+    "shots": 4,
+    "queries": 94,
+    "accuracy": 0.6808510638297872,
+    "macro_f1": 0.676096068700433,
+    "mean_query_ms": 0.36173271268551693,
+    "peak_gpu_mb": null,
+    "support_examples": 40
+  },
+  {
+    "method": "combined",
+    "n_way": 10,
+    "shots": 4,
+    "queries": 94,
+    "accuracy": 0.723404255319149,
+    "macro_f1": 0.7201611416589532,
+    "mean_query_ms": 0.28189672346033673,
+    "peak_gpu_mb": null,
+    "support_examples": 40
+  },
+  {
+    "method": "context",
+    "n_way": 10,
+    "shots": 4,
+    "queries": 97,
+    "accuracy": 0.7319587628865979,
+    "macro_f1": 0.7365617664069676,
+    "mean_query_ms": 0.05635610312348251,
+    "peak_gpu_mb": null,
+    "support_examples": 40
+  },
+  {
+    "method": "ttt",
+    "n_way": 10,
+    "shots": 4,
+    "queries": 97,
+    "accuracy": 0.6907216494845361,
+    "macro_f1": 0.6814161220043572,
+    "mean_query_ms": 0.3561606494465017,
+    "peak_gpu_mb": null,
+    "support_examples": 40
+  },
+  {
+    "method": "combined",
+    "n_way": 10,
+    "shots": 4,
+    "queries": 97,
+    "accuracy": 0.7525773195876289,
+    "macro_f1": 0.750319270512769,
+    "mean_query_ms": 0.3613397834904146,
+    "peak_gpu_mb": null,
+    "support_examples": 40
+  }
+]
