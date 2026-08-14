@@ -1,0 +1,12 @@
+[project]
+name = "qwen-memory-benchmark"
+version = "0.1.0"
+description = "Benchmark context retrieval, test-time training, and a combined memory method with Qwen3.5-0.8B on Banking77"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "datasets>=3.0.0",
+    "scikit-learn>=1.5.0",
+    "torch>=2.5.0",
+    "transformers>=5.0.0",
+]
