@@ -1,5 +1,21 @@
 # Qwen3.5 memory benchmark
 
+The real long-document benchmark is QASPER. See [QASPER_RESULTS.md](QASPER_RESULTS.md) for the completed run on six questions from three papers longer than 8k tokens, comparing a last-window baseline, query-independent compaction, and bounded causal-LM LoRA TTT. The raw per-question output is [results/qasper_real.json](results/qasper_real.json). The raw QASPER archive is intentionally kept local and ignored.
+
+Run it with:
+
+```bash
+uv run python qasper_benchmark.py \
+  --archive real-data/qasper-train-dev.tgz \
+  --model "/Volumes/Samsung/lmstudio/lmstudio-community/Qwen:Qwen3.5-0.8B" \
+  --papers 3 --questions-per-paper 2 \
+  --budgets 4096 8192 --steps 1 --ttt-max-chunks 1 \
+  --ttt-lr 1e-5 --max-new-tokens 32 \
+  --output results/qasper_real.json
+```
+
+The earlier Banking77 and synthetic stress experiments remain below for comparison, but they are not the real long-context result.
+
 This benchmark compares three episodic-memory strategies on [Banking77](https://huggingface.co/datasets/banking77):
 
 - `context`: nearest labeled support example using TF–IDF retrieval.
