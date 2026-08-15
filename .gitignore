@@ -17,5 +17,8 @@ results/*
 !results/context_pressure*.json
 results/context_pressure_smoke*.json
 !results/long_memory_stress.json
+!results/ttt_lora.json
+!results/ttt_lora_10steps.json
+results/ttt_lora_smoke*.json
 long-data/
 *.jsonl

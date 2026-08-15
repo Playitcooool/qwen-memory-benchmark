@@ -32,3 +32,5 @@ Run the no-retrieval experiment with:
 ```
 
 For long-context pressure, run `long_memory_stress.py` with 4k–32k budgets. See [LONG_RESULTS.md](LONG_RESULTS.md).
+
+The standard causal-LM LoRA TTT implementation is in `ttt_lora.py` and requires `peft`.
