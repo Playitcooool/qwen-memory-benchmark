@@ -1,0 +1,48 @@
+[
+  {
+    "method": "ttt_lora",
+    "budget_tokens": 4096,
+    "steps": 3,
+    "accuracy": 0.3333333333333333,
+    "predictions": [
+      "type_0",
+      "type_0",
+      "type_0"
+    ],
+    "raw_outputs": [
+      "type_0\nanswer",
+      "type_0\nanswer",
+      "type_0\nanswer"
+    ],
+    "answers": [
+      "type_0",
+      "type_5",
+      "type_5"
+    ],
+    "adaptation_ms": 29311.019709013635,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "ttt_lora",
+    "budget_tokens": 8192,
+    "steps": 3,
+    "accuracy": 0.3333333333333333,
+    "predictions": [
+      "type_0",
+      "type_0",
+      "type_0"
+    ],
+    "raw_outputs": [
+      "type_0\nanswer",
+      "type_0\nanswer",
+      "type_0\nanswer"
+    ],
+    "answers": [
+      "type_0",
+      "type_1",
+      "type_1"
+    ],
+    "adaptation_ms": 25227.2033340123,
+    "stream_tokens": 16398
+  }
+]

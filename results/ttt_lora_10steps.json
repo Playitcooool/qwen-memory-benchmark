@@ -1,0 +1,20 @@
+[
+  {
+    "method": "ttt_lora",
+    "budget_tokens": 4096,
+    "steps": 10,
+    "accuracy": 0.3333333333333333,
+    "predictions": [
+      "type_0",
+      "type_0",
+      "type_0"
+    ],
+    "answers": [
+      "type_0",
+      "type_5",
+      "type_5"
+    ],
+    "adaptation_ms": 111241.17908300832,
+    "stream_tokens": 8192
+  }
+]

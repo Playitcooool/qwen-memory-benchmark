@@ -1,0 +1,146 @@
+[
+  {
+    "method": "window_context",
+    "budget_tokens": 4096,
+    "depth": "early",
+    "accuracy": 1.0,
+    "query_ms": 12203.812138992362,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "window_context",
+    "budget_tokens": 4096,
+    "depth": "middle",
+    "accuracy": 0.0,
+    "query_ms": 12203.812138992362,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "window_context",
+    "budget_tokens": 4096,
+    "depth": "late",
+    "accuracy": 0.0,
+    "query_ms": 12203.812138992362,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "compacted_context",
+    "budget_tokens": 4096,
+    "depth": "early",
+    "accuracy": 1.0,
+    "query_ms": 6322.031250000388,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "compacted_context",
+    "budget_tokens": 4096,
+    "depth": "middle",
+    "accuracy": 1.0,
+    "query_ms": 6322.031250000388,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "compacted_context",
+    "budget_tokens": 4096,
+    "depth": "late",
+    "accuracy": 1.0,
+    "query_ms": 6322.031250000388,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "ttt",
+    "budget_tokens": 4096,
+    "depth": "early",
+    "accuracy": 0.0,
+    "query_ms": 0.0,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "ttt",
+    "budget_tokens": 4096,
+    "depth": "middle",
+    "accuracy": 0.0,
+    "query_ms": 0.0,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "ttt",
+    "budget_tokens": 4096,
+    "depth": "late",
+    "accuracy": 0.0,
+    "query_ms": 0.0,
+    "stream_tokens": 8192
+  },
+  {
+    "method": "window_context",
+    "budget_tokens": 8192,
+    "depth": "early",
+    "accuracy": 1.0,
+    "query_ms": 21347.584930665715,
+    "stream_tokens": 16398
+  },
+  {
+    "method": "window_context",
+    "budget_tokens": 8192,
+    "depth": "middle",
+    "accuracy": 0.0,
+    "query_ms": 21347.584930665715,
+    "stream_tokens": 16398
+  },
+  {
+    "method": "window_context",
+    "budget_tokens": 8192,
+    "depth": "late",
+    "accuracy": 0.0,
+    "query_ms": 21347.584930665715,
+    "stream_tokens": 16398
+  },
+  {
+    "method": "compacted_context",
+    "budget_tokens": 8192,
+    "depth": "early",
+    "accuracy": 1.0,
+    "query_ms": 6102.662902664936,
+    "stream_tokens": 16398
+  },
+  {
+    "method": "compacted_context",
+    "budget_tokens": 8192,
+    "depth": "middle",
+    "accuracy": 1.0,
+    "query_ms": 6102.662902664936,
+    "stream_tokens": 16398
+  },
+  {
+    "method": "compacted_context",
+    "budget_tokens": 8192,
+    "depth": "late",
+    "accuracy": 1.0,
+    "query_ms": 6102.662902664936,
+    "stream_tokens": 16398
+  },
+  {
+    "method": "ttt",
+    "budget_tokens": 8192,
+    "depth": "early",
+    "accuracy": 0.0,
+    "query_ms": 0.0,
+    "stream_tokens": 16398
+  },
+  {
+    "method": "ttt",
+    "budget_tokens": 8192,
+    "depth": "middle",
+    "accuracy": 0.0,
+    "query_ms": 0.0,
+    "stream_tokens": 16398
+  },
+  {
+    "method": "ttt",
+    "budget_tokens": 8192,
+    "depth": "late",
+    "accuracy": 0.0,
+    "query_ms": 0.0,
+    "stream_tokens": 16398
+  }
+]
