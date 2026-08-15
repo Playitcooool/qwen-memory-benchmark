@@ -15,4 +15,5 @@ hf-cache/
 results/*
 !results/benchmark.json
 !results/context_pressure*.json
+results/context_pressure_smoke*.json
 *.jsonl
