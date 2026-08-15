@@ -23,4 +23,10 @@ uv run python benchmark.py --episodes 1 --queries 20 --n-way 5 --shots 2
 
 Results are written to `results/benchmark.json`. The default model path is the local Transformers-format copy at `/Volumes/Samsung/lmstudio/lmstudio-community/Qwen:Qwen3.5-0.8B`; override it with `--model` if needed. The first run retrieves Banking77 rows through the Hugging Face dataset viewer API.
 
-See [RESULTS.md](RESULTS.md) for the completed benchmark and caveats.
+See [RESULTS.md](RESULTS.md) for the original retrieval benchmark and [CONTEXT_RESULTS.md](CONTEXT_RESULTS.md) for the context-window experiment.
+
+Run the no-retrieval experiment with:
+
+```bash
+.venv/bin/python context_pressure.py --episodes 1 --queries 5 --n-way 3 --stream-per-label 6 --budgets 256 1024 2048
+```

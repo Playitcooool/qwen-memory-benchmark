@@ -1,0 +1,101 @@
+[
+  {
+    "method": "window_context",
+    "budget_tokens": 256,
+    "episode": 0,
+    "queries": 3,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "mean_query_ms": 6640.036138996948,
+    "stream_examples": 18,
+    "stream_tokens": 189
+  },
+  {
+    "method": "compacted_context",
+    "budget_tokens": 256,
+    "episode": 0,
+    "queries": 3,
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.5555555555555555,
+    "mean_query_ms": 6528.1034166691825,
+    "stream_examples": 18,
+    "stream_tokens": 189
+  },
+  {
+    "method": "ttt",
+    "budget_tokens": 256,
+    "episode": 0,
+    "queries": 3,
+    "accuracy": 0.3333333333333333,
+    "macro_f1": 0.3333333333333333,
+    "mean_query_ms": 0.03577766377323618,
+    "stream_examples": 18,
+    "stream_tokens": 189
+  },
+  {
+    "method": "window_context",
+    "budget_tokens": 1024,
+    "episode": 0,
+    "queries": 3,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "mean_query_ms": 10103.867347332804,
+    "stream_examples": 18,
+    "stream_tokens": 189
+  },
+  {
+    "method": "compacted_context",
+    "budget_tokens": 1024,
+    "episode": 0,
+    "queries": 3,
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.5555555555555555,
+    "mean_query_ms": 9468.469083333426,
+    "stream_examples": 18,
+    "stream_tokens": 189
+  },
+  {
+    "method": "ttt",
+    "budget_tokens": 1024,
+    "episode": 0,
+    "queries": 3,
+    "accuracy": 0.3333333333333333,
+    "macro_f1": 0.3333333333333333,
+    "mean_query_ms": 0.032902666134759784,
+    "stream_examples": 18,
+    "stream_tokens": 189
+  },
+  {
+    "method": "window_context",
+    "budget_tokens": 2048,
+    "episode": 0,
+    "queries": 3,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "mean_query_ms": 11175.566333331517,
+    "stream_examples": 18,
+    "stream_tokens": 189
+  },
+  {
+    "method": "compacted_context",
+    "budget_tokens": 2048,
+    "episode": 0,
+    "queries": 3,
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.5555555555555555,
+    "mean_query_ms": 10810.095736000221,
+    "stream_examples": 18,
+    "stream_tokens": 189
+  },
+  {
+    "method": "ttt",
+    "budget_tokens": 2048,
+    "episode": 0,
+    "queries": 3,
+    "accuracy": 0.3333333333333333,
+    "macro_f1": 0.3333333333333333,
+    "mean_query_ms": 0.03402766985042641,
+    "stream_examples": 18,
+    "stream_tokens": 189
+  }
+]
