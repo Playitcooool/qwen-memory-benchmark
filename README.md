@@ -30,3 +30,5 @@ Run the no-retrieval experiment with:
 ```bash
 .venv/bin/python context_pressure.py --episodes 1 --queries 5 --n-way 3 --stream-per-label 6 --budgets 256 1024 2048
 ```
+
+For long-context pressure, run `long_memory_stress.py` with 4k–32k budgets. See [LONG_RESULTS.md](LONG_RESULTS.md).

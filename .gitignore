@@ -16,4 +16,6 @@ results/*
 !results/benchmark.json
 !results/context_pressure*.json
 results/context_pressure_smoke*.json
+!results/long_memory_stress.json
+long-data/
 *.jsonl
