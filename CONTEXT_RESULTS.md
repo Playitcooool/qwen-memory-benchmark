@@ -1,6 +1,6 @@
 # Context-window memory results
 
-This rerun removes retrieval. Each episode presents Qwen with a sequential stream of labeled examples and evaluates future queries under fixed prompt budgets. The methods are:
+This rerun removes retrieval. Each episode presents Qwen with a sequential stream of labeled examples and evaluates future queries under fixed prompt budgets. The initial result file is superseded because its generation parser converted unrecognized output to the first label; the long-context experiment in `LONG_RESULTS.md` uses corrected parsing. The methods are:
 
 - `window_context`: retain the most recent examples that fit the token budget.
 - `compacted_context`: replace the stream with per-intent counts and representative examples.

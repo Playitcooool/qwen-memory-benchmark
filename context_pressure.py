@@ -128,7 +128,7 @@ def generate_intents(model, tokenizer, prompts, labels, device, batch_size=4):
             new_tokens = row[input_width:]
             text = tokenizer.decode(new_tokens, skip_special_tokens=True).lower().strip()
             normalized = text.replace(" ", "_").replace("-", "_")
-            predictions.append(next((label for label in labels if label.lower() in normalized or label.lower() in text), labels[0]))
+            predictions.append(next((label for label in labels if label.lower() in normalized or label.lower() in text), None))
     return predictions
 
 

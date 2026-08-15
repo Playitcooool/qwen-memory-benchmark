@@ -25,6 +25,7 @@ class Result:
     accuracy: float
     query_ms: float
     stream_tokens: int
+    raw_output: str | None = None
 
 
 def args():
@@ -82,11 +83,12 @@ def generate(model, tokenizer, prompts, labels, device):
     batch = tokenizer(prompts, return_tensors="pt", padding=True, truncation=True, max_length=32768).to(device)
     width = batch["input_ids"].shape[1]
     output = model.generate(**batch, max_new_tokens=5, do_sample=False, pad_token_id=tokenizer.eos_token_id)
-    answers = []
+    answers, raw_outputs = [], []
     for row in output:
         text = tokenizer.decode(row[width:], skip_special_tokens=True).lower()
-        answers.append(next((label for label in labels if label in text), labels[0]))
-    return answers
+        raw_outputs.append(text.strip())
+        answers.append(next((label for label in labels if label in text), None))
+    return answers, raw_outputs
 
 
 @torch.inference_mode()
@@ -124,10 +126,10 @@ def main():
         for method in ("window_context", "compacted_context"):
             memory = trim_to_budget(tokenizer, stream, budget) if method == "window_context" else "\n".join(fact_texts)
             t0 = time.perf_counter()
-            pred = generate(model, tokenizer, [prompt(memory, x["key"], labels) for x in queries], labels, device)
+            pred, raw_outputs = generate(model, tokenizer, [prompt(memory, x["key"], labels) for x in queries], labels, device)
             elapsed = (time.perf_counter() - t0) * 1000 / len(queries)
-            for depth, fact, answer in zip(depths, queries, pred):
-                results.append(Result(method, budget, depth, float(answer == fact["value"]), elapsed, stream_tokens))
+            for depth, fact, answer, raw in zip(depths, queries, pred, raw_outputs):
+                results.append(Result(method, budget, depth, float(answer == fact["value"]), elapsed, stream_tokens, raw))
         pred = clf.predict(query_vec)
         for depth, fact, answer in zip(depths, queries, pred):
             results.append(Result("ttt", budget, depth, float(answer == fact["value"]), 0.0, stream_tokens))

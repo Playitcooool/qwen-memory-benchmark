@@ -11,11 +11,13 @@ Methods:
 
 | Context budget | Stream length | Window context | Compacted memory | TTT head | TTT LoRA |
 |---:|---:|---:|---:|---:|---:|
-| 4,096 tokens | 8,192 tokens | 33.3% | **100.0%** | 0.0% | 33.3% |
-| 8,192 tokens | 16,398 tokens | 33.3% | **100.0%** | 0.0% | 33.3% |
+| 4,096 tokens | 8,192 tokens | 0.0% | **100.0%** | 0.0% | 33.3% |
+| 8,192 tokens | 16,398 tokens | 0.0% | **100.0%** | 0.0% | 33.3% |
 
 The result demonstrates actual context pressure: the window method loses facts outside the retained suffix, while compaction preserves the fact table. LoRA TTT remains at chance level here, even after 10 steps at 4k tokens, because next-token adaptation on raw records does not train the later lookup-question format; it adapts continuation behavior rather than an explicit associative query objective.
 
-The LoRA implementation is in `ttt_lora.py`; its 3-step results are in `results/ttt_lora.json` and the 10-step check is in `results/ttt_lora_10steps.json`.
+The 0.0% direct-window score is not a claim that Qwen cannot answer from a full context; its generated output was `assistant` for these prompts. It means the model did not follow the exact-value output format after the relevant facts were truncated.
+
+The LoRA implementation is in `ttt_lora.py`; corrected results are in `results/ttt_lora_corrected.json`. Earlier result files used a fallback-to-first-label parser and are superseded.
 
 This is a controlled stress test, not a natural QA benchmark: distractors come from Banking77 and the exact facts are synthetic. The raw output is in `results/long_memory_stress.json`.

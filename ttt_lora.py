@@ -33,11 +33,12 @@ def generate(model, tokenizer, prompts, labels, device):
     width = batch["input_ids"].shape[1]
     with torch.inference_mode():
         output = model.generate(**batch, max_new_tokens=5, do_sample=False, pad_token_id=tokenizer.eos_token_id)
-    answers = []
+    answers, raw_outputs = [], []
     for row in output:
         text = tokenizer.decode(row[width:], skip_special_tokens=True).lower()
-        answers.append(next((label for label in labels if label in text), labels[0]))
-    return answers
+        raw_outputs.append(text.strip())
+        answers.append(next((label for label in labels if label in text), None))
+    return answers, raw_outputs
 
 
 def main():
@@ -75,10 +76,10 @@ def main():
         train_ms = (time.perf_counter() - t0) * 1000
         model.eval()
         # The original memory stream is removed. Only the adapted weights remain.
-        pred = generate(model, tokenizer, [prompt("", x["key"], labels) for x in queries], labels, device)
+        pred, raw_outputs = generate(model, tokenizer, [prompt("", x["key"], labels) for x in queries], labels, device)
         results.append({"method": "ttt_lora", "budget_tokens": budget, "steps": a.steps,
                         "accuracy": sum(x == y["value"] for x, y in zip(pred, queries)) / len(queries),
-                        "predictions": pred, "answers": [x["value"] for x in queries],
+                        "predictions": pred, "raw_outputs": raw_outputs, "answers": [x["value"] for x in queries],
                         "adaptation_ms": train_ms, "stream_tokens": len(ids)})
         print(f"budget={budget} steps={a.steps} accuracy={results[-1]['accuracy']:.3f} adaptation_ms={train_ms:.0f}")
         del model, optimizer
